@@ -42,6 +42,8 @@ const DashboardPage = () => {
       return
     }
 
+    // Force reload whenever we navigate to dashboard
+    setLoading(true)
     loadDashboardData()
 
     // Reload data when window/tab becomes visible
@@ -63,7 +65,7 @@ const DashboardPage = () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('focus', handleFocus)
     }
-  }, [user, navigate, location.pathname])
+  }, [user, navigate, location.pathname, location.key])
 
   const loadDashboardData = async () => {
     if (!user) return
