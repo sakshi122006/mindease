@@ -74,7 +74,18 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
 
       // If recommendations exist for today, load them
       if (existingRecs && existingRecs.length > 0) {
-        const loadedTimeline: TimelineItem[] = existingRecs.map((rec: any, index: number) => ({
+        // Remove duplicates based on time_slot and title
+        const uniqueRecs = existingRecs.reduce((acc: any[], rec: any) => {
+          const isDuplicate = acc.some(
+            (r) => r.time_slot === rec.time_slot && r.title === rec.title
+          )
+          if (!isDuplicate) {
+            acc.push(rec)
+          }
+          return acc
+        }, [])
+
+        const loadedTimeline: TimelineItem[] = uniqueRecs.map((rec: any) => ({
           id: rec.id,
           time: convertTo12Hour(rec.time_slot),
           title: rec.title,
@@ -88,7 +99,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
           feedback: rec.feedback
         }))
         setTimeline(loadedTimeline)
-        console.log('Loaded existing recommendations for today')
+        console.log('Loaded existing recommendations for today:', uniqueRecs.length)
       } else {
         // No recommendations exist, generate new ones
         const recommendations = getPersonalizedRecommendations()

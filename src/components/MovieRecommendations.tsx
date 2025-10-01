@@ -21,7 +21,8 @@ const MovieRecommendations = () => {
       mood: 'Calming',
       image: '🧘‍♀️',
       gradient: 'from-blue-400 via-purple-500 to-indigo-600',
-      benefits: ['Stress Relief', 'Mindfulness', 'Inner Peace']
+      benefits: ['Stress Relief', 'Mindfulness', 'Inner Peace'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=inpok4MKVLM'
     },
     {
       id: 2,
@@ -34,7 +35,8 @@ const MovieRecommendations = () => {
       mood: 'Uplifting',
       image: '😊',
       gradient: 'from-yellow-400 via-orange-500 to-pink-500',
-      benefits: ['Mood Boost', 'Laughter', 'Positivity']
+      benefits: ['Mood Boost', 'Laughter', 'Positivity'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=nOIVCItlE90'
     },
     {
       id: 3,
@@ -47,7 +49,8 @@ const MovieRecommendations = () => {
       mood: 'Peaceful',
       image: '🌲',
       gradient: 'from-green-400 via-teal-500 to-blue-600',
-      benefits: ['Connection', 'Tranquility', 'Wonder']
+      benefits: ['Connection', 'Tranquility', 'Wonder'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=uj2dmQruJXs'
     },
     {
       id: 4,
@@ -60,7 +63,8 @@ const MovieRecommendations = () => {
       mood: 'Motivating',
       image: '🌟',
       gradient: 'from-purple-500 via-pink-500 to-rose-500',
-      benefits: ['Inspiration', 'Hope', 'Resilience']
+      benefits: ['Inspiration', 'Hope', 'Resilience'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=Lp7E973zozc'
     },
     {
       id: 5,
@@ -73,7 +77,8 @@ const MovieRecommendations = () => {
       mood: 'Educational',
       image: '🧠',
       gradient: 'from-indigo-500 via-blue-500 to-cyan-500',
-      benefits: ['Knowledge', 'Understanding', 'Insight']
+      benefits: ['Knowledge', 'Understanding', 'Insight'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=aAVPDYhW_nw'
     },
     {
       id: 6,
@@ -86,7 +91,8 @@ const MovieRecommendations = () => {
       mood: 'Light-hearted',
       image: '🌸',
       gradient: 'from-pink-400 via-rose-500 to-purple-500',
-      benefits: ['Relaxation', 'Humor', 'Self-Discovery']
+      benefits: ['Relaxation', 'Humor', 'Self-Discovery'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=4xDzrJKXOOY'
     },
     {
       id: 7,
@@ -99,7 +105,8 @@ const MovieRecommendations = () => {
       mood: 'Meditative',
       image: '🌊',
       gradient: 'from-blue-500 via-cyan-500 to-teal-500',
-      benefits: ['Deep Calm', 'Focus', 'Serenity']
+      benefits: ['Deep Calm', 'Focus', 'Serenity'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=d1E3JOBZt0M'
     },
     {
       id: 8,
@@ -112,7 +119,8 @@ const MovieRecommendations = () => {
       mood: 'Empowering',
       image: '💭',
       gradient: 'from-purple-600 via-indigo-500 to-blue-500',
-      benefits: ['Empowerment', 'Mental Strength', 'Growth']
+      benefits: ['Empowerment', 'Mental Strength', 'Growth'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=Jyy0ra2WcQQ'
     }
   ];
 
@@ -228,6 +236,7 @@ const MovieRecommendations = () => {
                 <Button 
                   className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-lg hover:shadow-xl"
                   variant="outline"
+                  onClick={() => window.open(movie.youtubeUrl, '_blank')}
                 >
                   <Play className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
                   Watch Now

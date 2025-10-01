@@ -15,7 +15,8 @@ const ExerciseRecommendations = () => {
       category: 'Yoga',
       icon: Heart,
       gradient: 'from-pink-500 via-rose-400 to-orange-400',
-      benefits: ['Flexibility', 'Mindfulness', 'Energy Boost']
+      benefits: ['Flexibility', 'Mindfulness', 'Energy Boost'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=v7AYKMP6rOE'
     },
     {
       id: 2,
@@ -26,7 +27,8 @@ const ExerciseRecommendations = () => {
       category: 'Cardio',
       icon: Zap,
       gradient: 'from-yellow-400 via-orange-500 to-red-500',
-      benefits: ['Stress Relief', 'Endorphins', 'Cardiovascular Health']
+      benefits: ['Stress Relief', 'Endorphins', 'Cardiovascular Health'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=ml6cT4AZdqI'
     },
     {
       id: 3,
@@ -37,7 +39,8 @@ const ExerciseRecommendations = () => {
       category: 'Strength',
       icon: Dumbbell,
       gradient: 'from-purple-500 via-blue-500 to-teal-500',
-      benefits: ['Strength', 'Focus', 'Confidence']
+      benefits: ['Strength', 'Focus', 'Confidence'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=YCMDMaRa548'
     },
     {
       id: 4,
@@ -48,7 +51,8 @@ const ExerciseRecommendations = () => {
       category: 'Meditation',
       icon: Brain,
       gradient: 'from-indigo-500 via-purple-500 to-pink-500',
-      benefits: ['Clarity', 'Peace', 'Grounding']
+      benefits: ['Clarity', 'Peace', 'Grounding'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=VaoV1PrYft4'
     },
     {
       id: 5,
@@ -59,7 +63,8 @@ const ExerciseRecommendations = () => {
       category: 'HIIT',
       icon: Zap,
       gradient: 'from-red-500 via-pink-500 to-purple-600',
-      benefits: ['Intensity', 'Breathing', 'Mental Toughness']
+      benefits: ['Intensity', 'Breathing', 'Mental Toughness'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=xBBHFN6vEWs'
     },
     {
       id: 6,
@@ -70,7 +75,8 @@ const ExerciseRecommendations = () => {
       category: 'Recovery',
       icon: Heart,
       gradient: 'from-green-400 via-teal-500 to-blue-500',
-      benefits: ['Recovery', 'Self-Care', 'Relaxation']
+      benefits: ['Recovery', 'Self-Care', 'Relaxation'],
+      youtubeUrl: 'https://www.youtube.com/watch?v=g_tea8ZNk5A'
     }
   ];
 
@@ -151,7 +157,7 @@ const ExerciseRecommendations = () => {
               <Button 
                 className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-lg hover:shadow-xl"
                 variant="outline"
-                onClick={() => setActiveExercise(exercise)}
+                onClick={() => window.open(exercise.youtubeUrl, '_blank')}
               >
                 <Play className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
                 Start Exercise

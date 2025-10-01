@@ -27,6 +27,7 @@ const MusicRecommendations = () => {
       rating: 4.8,
       benefits: ['Reduces anxiety', 'Improves sleep', 'Enhances focus'],
       description: 'Gentle ocean waves recorded at dawn, perfect for meditation and relaxation.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=0EqSXDwTq6U',
     },
     {
       id: 2,
@@ -38,6 +39,7 @@ const MusicRecommendations = () => {
       rating: 4.9,
       benefits: ['Stress relief', 'Mental clarity', 'Deep relaxation'],
       description: 'Soft rainfall in a lush forest, ideal for mindfulness practice.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=nDq6TstdEi8',
     },
     {
       id: 3,
@@ -49,6 +51,7 @@ const MusicRecommendations = () => {
       rating: 4.7,
       benefits: ['Chakra alignment', 'Energy cleansing', 'Inner peace'],
       description: 'Traditional Tibetan singing bowls for deep meditation and healing.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=3eYGOJwwGJ8',
     },
     {
       id: 4,
@@ -60,6 +63,7 @@ const MusicRecommendations = () => {
       rating: 4.6,
       benefits: ['Enhanced concentration', 'Mental clarity', 'Productivity boost'],
       description: 'Scientifically designed alpha waves to improve cognitive performance.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=WPni755-Krg',
     },
     {
       id: 5,
@@ -71,6 +75,7 @@ const MusicRecommendations = () => {
       rating: 4.8,
       benefits: ['Emotional healing', 'Artistic inspiration', 'Inner reflection'],
       description: 'A gentle, modern interpretation of the classical masterpiece.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=4Tr0otuiQuU',
     },
     {
       id: 6,
@@ -82,6 +87,7 @@ const MusicRecommendations = () => {
       rating: 4.5,
       benefits: ['Imagination boost', 'Creative flow', 'Spiritual connection'],
       description: 'Immersive crystal cave sounds with subtle harmonic resonance.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=1ZYbU82GVz4',
     },
   ];
   const trackSrcMap: Record<number, string> = {
@@ -256,12 +262,20 @@ const MusicRecommendations = () => {
               </div>
 
               <div className="flex gap-2 pt-2">
-                <Button className="flex-1">
+                <Button 
+                  className="flex-1"
+                  onClick={() => window.open(track.youtubeUrl, '_blank')}
+                >
                   <Play className="h-4 w-4 mr-2" />
                   Play Now
                 </Button>
-                <Button variant="outline" size="icon">
-                  <Heart className="h-4 w-4" />
+                <Button 
+                  variant="outline" 
+                  size="icon"
+                  onClick={() => toggleFavorite(track.id)}
+                  className={isFavorite(track.id) ? 'text-red-500' : ''}
+                >
+                  <Heart className={`h-4 w-4 ${isFavorite(track.id) ? 'fill-current' : ''}`} />
                 </Button>
               </div>
             </CardContent>
