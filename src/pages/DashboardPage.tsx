@@ -76,13 +76,14 @@ const DashboardPage = () => {
         .from('daily_schedules')
         .select('*')
         .eq('user_id', user.id)
+        .order('updated_at', { ascending: false })
+        .limit(1)
         .maybeSingle()
 
       if (scheduleError) {
         console.error('Error loading schedule:', scheduleError)
-      }
-
-      if (schedule) {
+        setUserSchedule(null)
+      } else if (schedule) {
         setUserSchedule(schedule)
       } else {
         console.log('No schedule found for user')

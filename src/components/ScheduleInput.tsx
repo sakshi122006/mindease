@@ -50,7 +50,9 @@ const ScheduleInput: React.FC<ScheduleInputProps> = ({ onComplete }) => {
         .from('daily_schedules')
         .select('*')
         .eq('user_id', user.id)
-        .single()
+        .order('updated_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
 
       if (data && !error) {
         setSchedule({
@@ -124,13 +126,14 @@ const ScheduleInput: React.FC<ScheduleInputProps> = ({ onComplete }) => {
 
       const { error } = await (supabase as any)
         .from('daily_schedules')
-        .upsert([
+        .upsert(
           {
             user_id: user.id,
             ...scheduleFor24Hour,
             updated_at: new Date().toISOString()
-          }
-        ])
+          },
+          { onConflict: 'user_id' }
+        )
 
       if (error) throw error
 

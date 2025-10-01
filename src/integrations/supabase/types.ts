@@ -14,7 +14,188 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      daily_schedules: {
+        Row: {
+          breakfast_time: string
+          created_at: string | null
+          dinner_time: string
+          exercise_time: string
+          id: string
+          lunch_time: string
+          sleep_time: string
+          updated_at: string | null
+          user_id: string
+          wake_up_time: string
+          work_end: string
+          work_start: string
+        }
+        Insert: {
+          breakfast_time: string
+          created_at?: string | null
+          dinner_time: string
+          exercise_time: string
+          id?: string
+          lunch_time: string
+          sleep_time: string
+          updated_at?: string | null
+          user_id: string
+          wake_up_time: string
+          work_end: string
+          work_start: string
+        }
+        Update: {
+          breakfast_time?: string
+          created_at?: string | null
+          dinner_time?: string
+          exercise_time?: string
+          id?: string
+          lunch_time?: string
+          sleep_time?: string
+          updated_at?: string | null
+          user_id?: string
+          wake_up_time?: string
+          work_end?: string
+          work_start?: string
+        }
+        Relationships: []
+      }
+      recommendations: {
+        Row: {
+          category: string
+          created_at: string | null
+          description: string | null
+          feedback: string | null
+          id: string
+          image_url: string | null
+          is_completed: boolean | null
+          time_slot: string | null
+          title: string
+          user_id: string
+          youtube_url: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          description?: string | null
+          feedback?: string | null
+          id?: string
+          image_url?: string | null
+          is_completed?: boolean | null
+          time_slot?: string | null
+          title: string
+          user_id: string
+          youtube_url?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          description?: string | null
+          feedback?: string | null
+          id?: string
+          image_url?: string | null
+          is_completed?: boolean | null
+          time_slot?: string | null
+          title?: string
+          user_id?: string
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
+      stress_assessments: {
+        Row: {
+          assessment_data: Json | null
+          created_at: string | null
+          energy_score: number | null
+          focus_score: number | null
+          id: string
+          mood_score: number | null
+          stress_level: string
+          total_score: number
+          user_id: string
+        }
+        Insert: {
+          assessment_data?: Json | null
+          created_at?: string | null
+          energy_score?: number | null
+          focus_score?: number | null
+          id?: string
+          mood_score?: number | null
+          stress_level: string
+          total_score: number
+          user_id: string
+        }
+        Update: {
+          assessment_data?: Json | null
+          created_at?: string | null
+          energy_score?: number | null
+          focus_score?: number | null
+          id?: string
+          mood_score?: number | null
+          stress_level?: string
+          total_score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_feedback: {
+        Row: {
+          comment: string | null
+          created_at: string | null
+          feedback_type: string
+          id: string
+          recommendation_id: string | null
+          user_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string | null
+          feedback_type: string
+          id?: string
+          recommendation_id?: string | null
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string | null
+          feedback_type?: string
+          id?: string
+          recommendation_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_feedback_recommendation_id_fkey"
+            columns: ["recommendation_id"]
+            isOneToOne: false
+            referencedRelation: "recommendations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_profiles: {
+        Row: {
+          created_at: string | null
+          full_name: string
+          id: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          full_name: string
+          id?: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          full_name?: string
+          id?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
