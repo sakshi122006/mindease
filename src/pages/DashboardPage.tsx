@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import DailyTimeline from '@/components/DailyTimeline'
 import { supabase } from '@/integrations/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast'
 const DashboardPage = () => {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const { toast } = useToast()
   const [userSchedule, setUserSchedule] = useState(null)
   const [stressLevel, setStressLevel] = useState<'low' | 'moderate' | 'high'>('moderate')
@@ -62,7 +63,7 @@ const DashboardPage = () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('focus', handleFocus)
     }
-  }, [user, navigate])
+  }, [user, navigate, location.pathname])
 
   const loadDashboardData = async () => {
     if (!user) return
