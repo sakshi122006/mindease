@@ -15,8 +15,18 @@ export const MoodTracker = () => {
 
   const saveMood = () => {
     if (selectedMood !== null) {
-      // Save mood logic here
-      alert(`Mood saved: ${moods[selectedMood].label} 💙`);
+      const moodLabel = moods[selectedMood].label;
+      let message = '';
+      
+      if (moodLabel === 'Great') {
+        message = 'You are happy.';
+      } else if (moodLabel === 'Down') {
+        message = "Don't be sad, everything will get better.";
+      } else {
+        message = `Mood saved: ${moodLabel} 💙`;
+      }
+      
+      alert(message);
       setSelectedMood(null);
       setNote('');
     }

@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Send, Heart, Sparkles } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface Message {
   id: string;
@@ -20,9 +22,20 @@ export const ChatInterface = () => {
     },
   ]);
   const [inputValue, setInputValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
-  const sendMessage = () => {
-    if (!inputValue.trim()) return;
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const sendMessage = async () => {
+    if (!inputValue.trim() || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -32,28 +45,86 @@ export const ChatInterface = () => {
     };
 
     setMessages(prev => [...prev, userMessage]);
-
-    // Simple AI response simulation
-    setTimeout(() => {
-      const responses = [
-        "I hear you, and I want you to know that your feelings are valid. 🌸",
-        "Thank you for sharing that with me. You're being so brave. 💙",
-        "Let's take a moment to breathe together. You're not alone in this. 🌟",
-        "That sounds really challenging. I'm here to support you through this. 💜",
-        "Your wellbeing matters. What helps you feel most calm? 🕊️",
-      ];
-      
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        text: responses[Math.floor(Math.random() * responses.length)],
-        isUser: false,
-        timestamp: new Date(),
-      };
-
-      setMessages(prev => [...prev, aiMessage]);
-    }, 1000);
-
     setInputValue('');
+    setIsLoading(true);
+
+    try {
+      const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
+      
+      const response = await fetch(CHAT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage].map(m => ({
+            role: m.isUser ? 'user' : 'assistant',
+            content: m.text
+          }))
+        }),
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error('Failed to get AI response');
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let assistantText = '';
+      let assistantMessageId = (Date.now() + 1).toString();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const data = line.slice(6);
+            if (data === '[DONE]') continue;
+            
+            try {
+              const parsed = JSON.parse(data);
+              const content = parsed.choices?.[0]?.delta?.content;
+              
+              if (content) {
+                assistantText += content;
+                setMessages(prev => {
+                  const last = prev[prev.length - 1];
+                  if (last?.id === assistantMessageId) {
+                    return prev.map(m => 
+                      m.id === assistantMessageId 
+                        ? { ...m, text: assistantText }
+                        : m
+                    );
+                  }
+                  return [...prev, {
+                    id: assistantMessageId,
+                    text: assistantText,
+                    isUser: false,
+                    timestamp: new Date(),
+                  }];
+                });
+              }
+            } catch (e) {
+              // Skip invalid JSON
+            }
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Chat error:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to get response. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -92,6 +163,14 @@ export const ChatInterface = () => {
             </div>
           </div>
         ))}
+        {isLoading && (
+          <div className="flex justify-start">
+            <div className="max-w-xs px-4 py-3 rounded-3xl bg-muted/70 text-foreground">
+              <p className="text-sm">Thinking...</p>
+            </div>
+          </div>
+        )}
+        <div ref={messagesEndRef} />
       </div>
 
       <div className="flex gap-2">
@@ -104,7 +183,8 @@ export const ChatInterface = () => {
         />
         <Button
           onClick={sendMessage}
-          className="rounded-full w-12 h-12 p-0 bg-primary-gradient hover:scale-105 transition-transform"
+          disabled={isLoading || !inputValue.trim()}
+          className="rounded-full w-12 h-12 p-0 bg-primary-gradient hover:scale-105 transition-transform disabled:opacity-50"
         >
           <Send className="w-4 h-4" />
         </Button>
