@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client'
 import { useAuth } from '@/contexts/AuthContext'
 import NotificationSystem from './NotificationSystem'
 import WelcomeMessage from './WelcomeMessage'
+import { getRandomMealImage, getMealCategory } from '@/lib/mealImages'
 
 interface TimelineItem {
   id: string
@@ -139,7 +140,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Oatmeal with fresh berries, banana, and honey - Perfect morning energy',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-green-500',
-        image_url: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('breakfast'),
         is_completed: false
       },
       // Work/Study period
@@ -163,7 +164,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Grilled chicken salad with quinoa and vegetables - Balanced nutrition',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-teal-500',
-        image_url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('lunch'),
         is_completed: false
       },
       {
@@ -185,7 +186,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Mixed nuts and dark chocolate - Brain food for sustained energy',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-amber-500',
-        image_url: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('snack'),
         is_completed: false
       },
       // Evening routine  
@@ -208,7 +209,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Berry protein smoothie with spinach - Perfect recovery fuel',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-pink-500',
-        image_url: 'https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('smoothie'),
         is_completed: false
       },
       // Dinner and evening
@@ -220,7 +221,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Salmon with roasted vegetables and brown rice - Complete balanced meal',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-teal-600',
-        image_url: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('dinner'),
         is_completed: false
       },
       // Bedtime routine
@@ -243,7 +244,7 @@ const DailyTimeline: React.FC<DailyTimelineProps> = ({ schedule, stressLevel = '
         description: 'Calming herbal tea with honey - Perfect for better sleep quality',
         icon: <Apple className="w-4 h-4" />,
         color: 'bg-purple-600',
-        image_url: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=400&fit=crop',
+        image_url: getRandomMealImage('tea'),
         is_completed: false
       }
     ]
