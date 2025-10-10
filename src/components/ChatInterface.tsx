@@ -166,7 +166,14 @@ export const ChatInterface = () => {
         {isLoading && (
           <div className="flex justify-start">
             <div className="max-w-xs px-4 py-3 rounded-3xl bg-muted/70 text-foreground">
-              <p className="text-sm">Thinking...</p>
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                </div>
+                <p className="text-sm text-muted-foreground">MindEase is thinking...</p>
+              </div>
             </div>
           </div>
         )}
