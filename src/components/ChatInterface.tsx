@@ -51,6 +51,8 @@ export const ChatInterface = () => {
     try {
       const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
       
+      console.log('Sending chat request to:', CHAT_URL);
+      
       const response = await fetch(CHAT_URL, {
         method: 'POST',
         headers: {
@@ -65,8 +67,16 @@ export const ChatInterface = () => {
         }),
       });
 
-      if (!response.ok || !response.body) {
-        throw new Error('Failed to get AI response');
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Chat API error:', response.status, errorText);
+        throw new Error(`API error: ${response.status} - ${errorText}`);
+      }
+
+      if (!response.body) {
+        throw new Error('No response body received');
       }
 
       const reader = response.body.getReader();
