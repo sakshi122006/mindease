@@ -55,17 +55,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     })
 
     if (error) throw error
-
-    // Create user profile
-    if (data.user) {
-      await (supabase as any).from('user_profiles').insert([
-        {
-          user_id: data.user.id,
-          full_name: fullName,
-        }
-      ])
-    }
-
     return data
   }
 
